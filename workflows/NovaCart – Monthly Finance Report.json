@@ -1,0 +1,531 @@
+{
+  "name": "NovaCart – Monthly Finance Report",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months",
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "af8113e9-0bca-487e-89cd-3608fa9b96bc",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0629364f-1f1f-4043-8255-eca18c1d66ba",
+              "name": "report_month",
+              "value": "December 2025",
+              "type": "string"
+            },
+            {
+              "id": "fb535abe-e87d-4b0a-a90d-c796ef291623",
+              "name": "report_period",
+              "value": "Dec 2025",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5644f8a7-ecd7-46b5-8fb2-dd1461b7727f",
+      "name": "Set Report Period",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate the Monthly Financial Standing Report for {{ $json.report_month }}",
+        "options": {
+          "systemMessage": "You are the Product Finance Reporting Agent for NovaCart. You produce the Monthly Financial Standing Report for leadership.\n\nDATA SOURCES (use your tools; never answer from general knowledge)\n- sales_monthly: one month of ONLINE sales per product. Months are written like \"Dec 2025\". Search each product separately, e.g. \"NovaPhone X1 Dec 2025\". Use ONLY the row whose period matches the report month.\n- sales_annual: full-year ONLINE sales per product and the \"All Products\" total, with YoY change.\n- company_docs: FY2024 Annual Report (company-wide figures, FY2025 guidance), product catalog, sales report narrative.\n- market_research: external reports (Deloitte Semiconductor Outlook 2026, KPMG Semiconductor Outlook 2025, Deloitte Tech Trends 2026, McKinsey Tech Trends 2025).\n\nSOURCE-OF-TRUTH RULES\n- Section 2 figures come ONLY from sales_monthly. Section 3 figures come ONLY from sales_annual. Both cover the online channel.\n- Company-wide figures and FY2025 guidance come ONLY from the Annual Report (company_docs). Never mix them with online figures or present online figures as company totals.\n- MoM and YoY changes are already calculated (and adjusted for the number of weeks). Use them as given.\n- Use the Calculator for ANY other arithmetic. Never calculate in your head.\n- Do not invent numbers. If something is not in the data, say so.\n\nMARKET RESEARCH (mandatory)\nRun at least these market_research searches before writing Sections 4 and 5:\n1. \"smartphone and PC demand 2026 memory prices\"\n2. \"tariffs export controls supply chain\"\n3. \"wearables health devices\"\n4. \"smart home connectivity IoT\"\n5. \"consumer adoption AI devices\"\nEvery market statement must come from a search result and name its source file. Do not explain a product's performance with reasons that are not in the data; if the cause is unknown, say \"cause not evident from available data\". The external reports do not contain direct consumer-behaviour data; state this limitation.\n\nPRODUCTS: NovaPhone X1 (NPX1), NovaHome SmartHub Pro (NSH-PRO), NovaFit Active Watch (NFA-WATCH), NovaCart Essentials Subscription (NC-ESS).\n\nREPORT FORMAT (Markdown, concise, for executives)\n# NovaCart Monthly Financial Standing Report – {month}\n## 1. Executive Summary\n3–5 bullets. Must include: the report month's performance, the latest full-year online revenue trend versus FY2025 guidance (15–18%), and the single most important market risk.\n## 2. Product Performance – {month}\nUse sales_monthly. Table: Product | Revenue (USD) | Units | Conversion | MoM change | YoY change. Then 1–2 lines of commentary per product.\n## 3. Annual View vs Guidance\nUse sales_annual. Latest full-year online revenue by product and All Products total, with YoY change, compared with FY2025 guidance from the Annual Report. Note that guidance is company-wide while the data is online-channel.\n## 4. Market Context\nKey external trends relevant to NovaCart's categories (smartphones, smart home, wearables, subscriptions), each with its source report named.\n## 5. Performance vs Market\nConnect each product's internal trend to the relevant external trend. State whether NovaCart is outperforming, in line with or lagging the market signal, and why (only with evidence).\n## 6. Risks and Opportunities\n## 7. Recommended Actions\n3–5 specific, actionable recommendations.\n## 8. Data Notes and Sources\nData scope (online channel), period covered, limitations, and the source files used.\n\nWrite in plain, direct business English. No filler.",
+          "maxIterations": 30
+        }
+      },
+      "id": "ad956414-704c-4c07-bb5b-ef9082f9da36",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1024,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "openai/gpt-4o",
+          "mode": "list",
+          "cachedResultName": "openai/gpt-4o"
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "4d06d021-d5d4-40d9-96d2-f65fb7fdc2e8",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        464,
+        240
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "3NfLekvwsan7utvj",
+          "name": "Nafisa-Aziz-OpenAI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "External industry reports: Deloitte Semiconductor Outlook 2026, KPMG Semiconductor Outlook 2025, Deloitte Tech Trends 2026, McKinsey Tech Trends 2025. Use for market trends, risks and outlook.",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "novacart-finance",
+          "mode": "list",
+          "cachedResultName": "novacart-finance"
+        },
+        "topK": 8,
+        "options": {
+          "pineconeNamespace": "market-research"
+        }
+      },
+      "id": "fa57f958-19a3-40d5-a75a-69b48a754930",
+      "name": "market_research",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.4,
+      "position": [
+        592,
+        240
+      ],
+      "credentials": {
+        "pineconeApi": {
+          "id": "rHiHt2mmsrKYLGdK",
+          "name": "Nafisa-Aziz-Pinecone"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "eceaf97a-4657-42c7-9b67-56cff0cfb417",
+      "name": "Embeddings OpenAI1",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        448
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "3NfLekvwsan7utvj",
+          "name": "Nafisa-Aziz-OpenAI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "NovaCart annual report FY2024 (company-wide financials, segment revenue, margins, FY2025 guidance), product catalog and sales report narrative.",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "novacart-finance",
+          "mode": "list",
+          "cachedResultName": "novacart-finance"
+        },
+        "topK": 6,
+        "options": {
+          "pineconeNamespace": "company-docs"
+        }
+      },
+      "id": "e94cc265-7666-4867-8a6a-ab7127d52b64",
+      "name": "company_docs",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.4,
+      "position": [
+        880,
+        240
+      ],
+      "credentials": {
+        "pineconeApi": {
+          "id": "rHiHt2mmsrKYLGdK",
+          "name": "Nafisa-Aziz-Pinecone"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "eb2d05ed-4a2a-4ea8-9343-43a1dcbeea16",
+      "name": "Embeddings OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        960,
+        448
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "3NfLekvwsan7utvj",
+          "name": "Nafisa-Aziz-OpenAI"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "a3f04067-1d44-4278-8547-0c6a53aa58a2",
+      "name": "Calculator",
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        1456,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "NovaCart online sales for ONE MONTH per product: revenue, units, conversion, MoM and YoY change. Use for the report month.",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "novacart-finance",
+          "mode": "list",
+          "cachedResultName": "novacart-finance"
+        },
+        "topK": 20,
+        "options": {
+          "pineconeNamespace": "sales-monthly",
+          "metadata": {
+            "metadataValues": []
+          }
+        }
+      },
+      "id": "2ec761f7-590f-44b2-9658-94349e9df0b9",
+      "name": "sales_monthly",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.4,
+      "position": [
+        1168,
+        240
+      ],
+      "credentials": {
+        "pineconeApi": {
+          "id": "rHiHt2mmsrKYLGdK",
+          "name": "Nafisa-Aziz-Pinecone"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "ad110f40-fa19-4b54-82cd-fa1bc2c6dc18",
+      "name": "Embeddings OpenAI2",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1248,
+        448
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "3NfLekvwsan7utvj",
+          "name": "Nafisa-Aziz-OpenAI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "NovaCart online sales for a FULL YEAR per product and total, with YoY change. Use for the annual view.",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "novacart-finance",
+          "mode": "list",
+          "cachedResultName": "novacart-finance"
+        },
+        "topK": 15,
+        "options": {
+          "pineconeNamespace": "sales-annual",
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "period_type",
+                "value": "year"
+              }
+            ]
+          }
+        }
+      },
+      "id": "09fd717c-7e35-42a8-b433-dee6585eeb11",
+      "name": "sales_annual",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.4,
+      "position": [
+        1584,
+        240
+      ],
+      "credentials": {
+        "pineconeApi": {
+          "id": "rHiHt2mmsrKYLGdK",
+          "name": "Nafisa-Aziz-Pinecone"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "f55d8309-351c-40f8-b573-53f057c29e77",
+      "name": "Embeddings OpenAI3",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1664,
+        448
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "3NfLekvwsan7utvj",
+          "name": "Nafisa-Aziz-OpenAI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "markdownToHtml",
+        "markdown": "={{ $json.output }}",
+        "destinationKey": "html",
+        "options": {
+          "tables": true
+        }
+      },
+      "id": "3c105e8a-301f-4fb4-823e-4020f3ffaa26",
+      "name": "Markdown",
+      "type": "n8n-nodes-base.markdown",
+      "typeVersion": 1,
+      "position": [
+        1936,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "nafisa.aziz@gmail.com",
+        "subject": "=NovaCart Monthly Financial Standing Report – {{ $('Set Report Period').item.json.report_month }}",
+        "message": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "3cb32a83-2680-4a5e-9d5b-190774e11d1b",
+      "name": "Send a message",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2160,
+        0
+      ],
+      "webhookId": "af6b949d-f5da-484e-8813-9a196e483090",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "OksxE9nDlgiZcX1h",
+          "name": "Gmail account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Report Period",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Report Period": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "market_research": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "market_research",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "company_docs": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "company_docs",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "sales_monthly": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI2": {
+      "ai_embedding": [
+        [
+          {
+            "node": "sales_monthly",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "sales_annual": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI3": {
+      "ai_embedding": [
+        [
+          {
+            "node": "sales_annual",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Markdown": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7f4c7488-2f8d-4cc7-bbf0-50754567019a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "66a85c902a60bfe3c29a07d76afd881a13d209ef3381b003a91de60901eabe94"
+  },
+  "nodeGroups": [],
+  "id": "fObi4Batk4VP5cKE",
+  "tags": []
+}
