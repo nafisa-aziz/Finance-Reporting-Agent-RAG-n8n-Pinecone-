@@ -65,7 +65,7 @@
       "credentials": {
         "googleDriveOAuth2Api": {
           "id": "rbta5XtQYJ37t6Sy",
-          "name": "Nafisa Aziz Google Account"
+          "name": "<Placeholder for Google account>"
         }
       }
     },
@@ -140,7 +140,7 @@
       "credentials": {
         "pineconeApi": {
           "id": "rHiHt2mmsrKYLGdK",
-          "name": "Nafisa-Aziz-Pinecone"
+          "name": "Placeholder Account-Pinecone"
         }
       }
     },
@@ -159,7 +159,7 @@
       "credentials": {
         "openAiApi": {
           "id": "3NfLekvwsan7utvj",
-          "name": "Nafisa-Aziz-OpenAI"
+          "name": "Placeholder Account-OpenAI"
         }
       }
     },
@@ -292,7 +292,7 @@
       "credentials": {
         "pineconeApi": {
           "id": "rHiHt2mmsrKYLGdK",
-          "name": "Nafisa-Aziz-Pinecone"
+          "name": "Placeholder Account-Pinecone"
         }
       }
     },
@@ -311,7 +311,7 @@
       "credentials": {
         "openAiApi": {
           "id": "3NfLekvwsan7utvj",
-          "name": "Nafisa-Aziz-OpenAI"
+          "name": "Placeholder Account-OpenAI"
         }
       }
     },
@@ -467,7 +467,7 @@
       "credentials": {
         "pineconeApi": {
           "id": "rHiHt2mmsrKYLGdK",
-          "name": "Nafisa-Aziz-Pinecone"
+          "name": "Placeholder Account-Pinecone"
         }
       }
     },
@@ -486,7 +486,7 @@
       "credentials": {
         "openAiApi": {
           "id": "3NfLekvwsan7utvj",
-          "name": "Nafisa-Aziz-OpenAI"
+          "name": "Placeholder Account-OpenAI"
         }
       }
     },
@@ -632,7 +632,7 @@
       "credentials": {
         "pineconeApi": {
           "id": "rHiHt2mmsrKYLGdK",
-          "name": "Nafisa-Aziz-Pinecone"
+          "name": "Placeholder Account-Pinecone"
         }
       }
     },
@@ -651,7 +651,7 @@
       "credentials": {
         "openAiApi": {
           "id": "3NfLekvwsan7utvj",
-          "name": "Nafisa-Aziz-OpenAI"
+          "name": "Placeholder Account-OpenAI"
         }
       }
     },
