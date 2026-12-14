@@ -183,19 +183,19 @@ A full sample report is in `docs/sample-report-dec-2025.md`.
 ## Screenshots
 
 **Ingestion workflow:** four branches, one namespace each (see the diagram above for a readable view)
-![Ingestion workflow](docs/screenshots/ingestion-workflow.png)
+![Ingestion workflow](doc/screenshots/ingestion-workflow.png)
 
 **Report workflow:** agent with four retrieval tools and a calculator
-![Report workflow](docs/screenshots/report-workflow.png)
+![Report workflow](doc/screenshots/report-workflow.png)
 
 **Knowledge base:** namespace record counts checked against expected values
-![Pinecone namespaces](docs/screenshots/pinecone-namespaces.png)
+![Pinecone namespaces](doc/screenshots/pinecone-namespaces.png)
 
 **Prepared sales data:** monthly summary with weekly-adjusted changes
-![Monthly summary sheet](docs/screenshots/monthly-summary-sheet.png)
+![Monthly summary sheet](doc/screenshots/monthly-summary-sheet.png)
 
 **Output:** the report as delivered by email
-![Report email](docs/screenshots/report-email.pdf)
+![Report email](doc/screenshots/report-email.pdf)
 
 ---
 
