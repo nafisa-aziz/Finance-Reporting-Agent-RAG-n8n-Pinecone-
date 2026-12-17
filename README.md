@@ -195,7 +195,7 @@ A full sample report is in `docs/sample-report-dec-2025.md`.
 ![Monthly summary sheet](doc/screenshots/monthly-summary-sheet.png)
 
 **Output:** the report as delivered by email
-![Report email](doc/screenshots/report-email.pdf)
+![Report email](doc/screenshots/report-email.png)
 
 ---
 
